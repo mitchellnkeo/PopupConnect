@@ -43,7 +43,8 @@ export function getAccountNavItems(
   }
 
   items.push(
-    { to: "/account/settings/events", label: "My events" },
+    { to: "/account/settings/quotes", label: "All quotes" },
+    { to: "/account/settings/events", label: "Calendar" },
     { to: "/account/settings/privacy", label: "Privacy and security" },
     { to: "/account/settings/messages", label: "Messages" },
     { to: "/account/settings/docs", label: "My docs" },
@@ -53,9 +54,10 @@ export function getAccountNavItems(
 }
 
 const SETTINGS_SHORT_LABELS: Record<string, string> = {
+  "/account/settings/quotes": "Quotes",
   "/account/settings/profile": "Profile",
   "/account/settings/vendor": "Vendor",
-  "/account/settings/events": "Events",
+  "/account/settings/events": "Calendar",
   "/account/settings/privacy": "Privacy",
   "/account/settings/messages": "Messages",
   "/account/settings/docs": "Docs",

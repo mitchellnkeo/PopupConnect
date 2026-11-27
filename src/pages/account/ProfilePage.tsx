@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { SettingsPageHeading } from "../../components/account/SettingsPageHeading";
 import { Button } from "../../components/ui/Button";
 import { Checkbox } from "../../components/ui/Checkbox";
 import { TextField } from "../../components/ui/TextField";
@@ -62,11 +64,17 @@ export function ProfilePage() {
     : (user?.email?.slice(0, 2).toUpperCase() ?? "?");
 
   return (
-    <div className="rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm">
-      <h1 className="font-semibold text-2xl text-midnight">My profile</h1>
-      <p className="mt-1 text-neutral-600 text-sm">{user?.email}</p>
+    <div>
+      <SettingsPageHeading title="Account settings" />
+      <div className="px-6 py-8 lg:px-10">
+      <p className="text-body/70 text-sm">{user?.email}</p>
+      <p className="mt-2 text-body/70 text-sm">
+        <Link to="/account/settings/privacy" className="text-primary hover:underline">
+          Privacy and security
+        </Link>
+      </p>
 
-      <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
+      <form className="mt-8 max-w-lg space-y-6" onSubmit={handleSubmit}>
         <div className="flex items-center gap-4">
           {profile?.avatar_url ? (
             <img
@@ -129,6 +137,7 @@ export function ProfilePage() {
           {saving ? "Saving…" : "Save changes"}
         </Button>
       </form>
+      </div>
     </div>
   );
 }

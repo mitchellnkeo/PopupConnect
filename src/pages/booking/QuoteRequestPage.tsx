@@ -119,7 +119,7 @@ function QuoteRequestContent() {
     try {
       const reservation = await saveReservation(user.id, snapshot, status, reservationId);
       if (status === "draft") {
-        navigate("/account/settings/events");
+        navigate("/account/settings/quotes");
         return;
       }
       navigate(`/booking/confirm?id=${reservation.id}`);

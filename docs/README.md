@@ -13,6 +13,8 @@ Central location for project sources of truth. **New AI sessions:** start with [
 | [CodingFundamentals.md](./CodingFundamentals.md) | Team coding standards and Supabase rules | Yes |
 | [SUPABASE.md](./SUPABASE.md) | Supabase CLI setup, migrations, auth dashboard settings | Yes |
 | [CLI_INVENTORY.md](./CLI_INVENTORY.md) | Which CLIs/accounts this machine is logged into (no secrets) | Yes |
+| [USER_TESTING.md](./USER_TESTING.md) | Start-to-finish script for testing the booking loop | Yes |
+| [USER_TESTING.pdf](./USER_TESTING.pdf) | Shareable styled PDF of the testing guide | Yes |
 
 **Current release:** `1.0.0` (see root [VERSION](../VERSION) and [CHANGELOG.md](./CHANGELOG.md)).
 

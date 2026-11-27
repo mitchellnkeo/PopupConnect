@@ -87,10 +87,10 @@ export function PlannerAccountPage({ previewRole }: { previewRole?: "host" | "or
               Edit profile
             </Link>
             <Link
-              to="/account/settings/events"
+              to="/account/settings/quotes"
               className={`inline-flex items-center justify-center ${btnSecondaryOutline}`}
             >
-              My events
+              All quotes
             </Link>
           </div>
         </div>

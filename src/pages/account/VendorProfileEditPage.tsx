@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { SettingsPageHeading } from "../../components/account/SettingsPageHeading";
 import { authInputClass, authLabelClass } from "../../components/auth/authStyles";
 import { Button } from "../../components/ui/Button";
 import { StatusBadge } from "../../components/ui/StatusBadge";
@@ -178,28 +179,36 @@ export function VendorProfileEditPage() {
   }
 
   if (loading) {
-    return <p className="text-neutral-500 text-sm">Loading vendor profile…</p>;
+    return (
+      <div>
+        <SettingsPageHeading title="Vendor profile" />
+        <p className="px-6 py-8 text-neutral-500 text-sm lg:px-10">Loading vendor profile…</p>
+      </div>
+    );
   }
 
   if (!profile?.roles.includes("vendor")) {
     return (
-      <div className="rounded-xl border border-border bg-white p-6">
-        <h1 className="font-semibold text-2xl text-midnight">Vendor profile</h1>
-        <p className="mt-3 text-neutral-600 text-sm leading-relaxed">
+      <div>
+        <SettingsPageHeading title="Vendor profile" />
+        <div className="px-6 py-8 lg:px-10">
+        <p className="text-neutral-600 text-sm leading-relaxed">
           Add the <strong>Creative vendor</strong> role in{" "}
           <Link to="/account/settings/profile" className="text-primary hover:underline">
             My profile
           </Link>{" "}
           to create and manage a public vendor page.
         </p>
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="rounded-xl border border-border bg-white p-6 md:p-8">
-      <h1 className="font-semibold text-2xl text-midnight">Edit vendor profile</h1>
-      <p className="mt-2 text-neutral-600 text-sm">
+    <div>
+      <SettingsPageHeading title="Edit vendor profile" />
+      <div className="px-6 py-8 lg:px-10">
+      <p className="text-neutral-600 text-sm">
         Manage your public business page and bookable packages. Published profiles can be listed on
         explore once connected to live search.
       </p>
@@ -433,6 +442,7 @@ export function VendorProfileEditPage() {
           {saving ? "Saving…" : "Save vendor profile"}
         </Button>
       </form>
+      </div>
     </div>
   );
 }

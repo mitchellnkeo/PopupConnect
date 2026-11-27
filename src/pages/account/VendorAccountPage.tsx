@@ -271,8 +271,11 @@ export function VendorAccountPage() {
                 <Link to="/account/settings/vendor" className="hover:text-primary">
                   Vendor profile editor
                 </Link>
+                <Link to="/account/settings/quotes" className="hover:text-primary">
+                  All quotes
+                </Link>
                 <Link to="/account/settings/events" className="hover:text-primary">
-                  My events
+                  Calendar
                 </Link>
               </nav>
             </div>

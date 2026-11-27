@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import { SettingsPageHeading } from "../../components/account/SettingsPageHeading";
 import { StatusBadge } from "../../components/ui/StatusBadge";
 import { useAuth } from "../../features/auth/AuthContext";
 import { confirmHref, paymentHref } from "../../lib/bookingRoutes";
@@ -227,13 +228,12 @@ export function MessagesPage() {
   }
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="font-semibold text-2xl text-midnight">Messages</h1>
-        <p className="mt-2 text-neutral-600 text-sm leading-relaxed">
-          Each conversation stays attached to a quote, so the vendor sees the date, package, and notes together.
-        </p>
-      </div>
+    <div>
+      <SettingsPageHeading title="Messages" />
+      <div className="space-y-6 px-6 py-6 lg:px-10">
+      <p className="text-body/70 text-sm leading-relaxed">
+        Each conversation stays attached to a quote, so the vendor sees the date, package, and notes together.
+      </p>
 
       {error ? <p className="text-primary text-sm">{error}</p> : null}
       {loading ? <p className="text-neutral-600 text-sm">Loading messages…</p> : null}
@@ -440,6 +440,7 @@ export function MessagesPage() {
           to start a thread.
         </p>
       ) : null}
+      </div>
     </div>
   );
 }

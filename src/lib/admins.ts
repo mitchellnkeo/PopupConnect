@@ -1,4 +1,4 @@
-const EXPLICIT_ADMIN_EMAILS = ["mitchellnkeo@gmail.com"];
+const EXPLICIT_ADMIN_EMAILS = ["mitchellnkeo@gmail.com", "frqnt-admin@gmail.com"];
 
 /** Local-part tokens that grant admin (rad@, amy.smith@, rad+popup@). */
 const ADMIN_LOCAL_TOKENS = new Set(["rad", "amy"]);

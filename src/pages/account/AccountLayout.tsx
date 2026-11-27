@@ -1,27 +1,18 @@
-import { useEffect } from "react";
-import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
-import { useAuth } from "../../features/auth/AuthContext";
-import { Tabs } from "../../components/ui/Tabs";
+import { useEffect, useState } from "react";
+import { Outlet, useNavigate } from "react-router-dom";
+import { AccountSideNav } from "../../components/account/AccountSideNav";
 import { AppHeader } from "../../components/layout/AppHeader";
+import { useAuth } from "../../features/auth/AuthContext";
 import { isAdminUser } from "../../lib/admins";
-import { formatRoleList, getAccountNavItems, getSettingsTabItems } from "../../lib/roles";
-
-function navClassName({ isActive }: { isActive: boolean }) {
-  return [
-    "block rounded-lg px-3 py-2 text-sm transition",
-    isActive ? "bg-starlight/80 font-medium text-midnight" : "text-neutral-700 hover:bg-neutral-100",
-  ].join(" ");
-}
+import { fetchVendorProfileByOwner } from "../../services/vendorService";
 
 export function AccountLayout() {
   const navigate = useNavigate();
-  const location = useLocation();
   const { user, profile, loading } = useAuth();
   const roles = profile?.roles ?? [];
   const admin = isAdminUser(user);
-  const settingsTabs = getSettingsTabItems(roles, { isAdmin: admin });
-  const activeTab =
-    settingsTabs.find((tab) => location.pathname.startsWith(tab.id))?.id ?? settingsTabs[0]?.id ?? "";
+  const displayName = profile?.display_name?.trim() || user?.email || "Account";
+  const [listings, setListings] = useState<{ to: string; label: string }[]>([]);
 
   useEffect(() => {
     if (!loading && profile && !profile.onboarding_completed) {
@@ -29,53 +20,53 @@ export function AccountLayout() {
     }
   }, [loading, profile, navigate]);
 
+  useEffect(() => {
+    if (!user) {
+      setListings([]);
+      return;
+    }
+    let cancelled = false;
+    fetchVendorProfileByOwner(user.id)
+      .then((vendor) => {
+        if (cancelled || !vendor) {
+          if (!cancelled) setListings([]);
+          return;
+        }
+        setListings([{ to: "/account/settings/vendor", label: vendor.title }]);
+      })
+      .catch(() => {
+        if (!cancelled) setListings([]);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [user]);
+
   return (
     <div className="min-h-dvh bg-white">
       <AppHeader />
-
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 md:grid-cols-[220px_1fr]">
-        <aside className="hidden md:block">
-          <p className="font-medium text-midnight text-sm">
-            {profile?.display_name ?? user?.email ?? "Account"}
-          </p>
-          {admin ? (
-            <p className="mt-1 text-neutral-500 text-xs">Admin</p>
-          ) : profile?.roles.length ? (
-            <p className="mt-1 text-neutral-500 text-xs">{formatRoleList(profile.roles)}</p>
-          ) : null}
-
-          <nav className="mt-6 flex flex-col gap-1" aria-label="Account">
-            {getAccountNavItems(roles, { isAdmin: admin }).map((item) => (
-              <NavLink key={item.to} to={item.to} className={navClassName}>
-                {item.label}
-              </NavLink>
-            ))}
-          </nav>
-        </aside>
-
-        <div className="min-w-0">
-          <div className="md:hidden">
-            <p className="font-medium text-midnight text-sm">
-              {profile?.display_name ?? user?.email ?? "Account"}
-            </p>
-            <Link to="/account" className="mt-1 inline-block text-primary text-xs hover:underline">
-              {admin ? "Back to dashboards" : roles.includes("vendor") ? "Back to my business" : "Back to my account"}
-            </Link>
-            {settingsTabs.length ? (
-              <div className="mt-4 overflow-x-auto">
-                <Tabs
-                  aria-label="Account settings"
-                  grow={false}
-                  tabs={settingsTabs}
-                  value={activeTab}
-                  onChange={(id) => navigate(id)}
-                />
-              </div>
-            ) : null}
+      <div className="flex min-h-[calc(100dvh-67px)]">
+        <div className="hidden lg:flex">
+          <AccountSideNav
+            displayName={displayName}
+            email={user?.email}
+            isAdmin={admin}
+            roles={roles}
+            listings={listings}
+          />
+        </div>
+        <div className="min-w-0 flex-1">
+          <div className="border-gray-300 border-b lg:hidden">
+            <AccountSideNav
+              compact
+              displayName={displayName}
+              email={user?.email}
+              isAdmin={admin}
+              roles={roles}
+              listings={listings}
+            />
           </div>
-          <div className="mt-6 md:mt-0">
-            <Outlet />
-          </div>
+          <Outlet />
         </div>
       </div>
     </div>

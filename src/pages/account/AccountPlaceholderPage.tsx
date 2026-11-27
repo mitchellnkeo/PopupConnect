@@ -1,3 +1,5 @@
+import { SettingsPageHeading } from "../../components/account/SettingsPageHeading";
+
 type AccountPlaceholderPageProps = {
   title: string;
   description: string;
@@ -5,9 +7,9 @@ type AccountPlaceholderPageProps = {
 
 export function AccountPlaceholderPage({ title, description }: AccountPlaceholderPageProps) {
   return (
-    <div className="rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm">
-      <h1 className="font-semibold text-2xl text-midnight">{title}</h1>
-      <p className="mt-3 text-neutral-600 text-sm leading-relaxed">{description}</p>
+    <div>
+      <SettingsPageHeading title={title} />
+      <p className="max-w-2xl px-6 py-8 text-body/80 text-base leading-relaxed lg:px-10">{description}</p>
     </div>
   );
 }

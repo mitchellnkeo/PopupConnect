@@ -131,8 +131,8 @@ export function DashboardQuoteList({
     <section className="rounded-[20px] bg-white p-6 shadow-[0_0_6px_rgba(0,0,0,0.12)]">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="font-bold text-midnight text-lg">{title}</h2>
-        <Link to="/account/settings/events" className="text-primary text-sm hover:underline">
-          Open calendar
+        <Link to="/account/settings/quotes" className="text-primary text-sm hover:underline">
+          All quotes
         </Link>
       </div>
       {reservations.length === 0 ? (

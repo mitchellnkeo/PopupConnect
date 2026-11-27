@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { SettingsPageHeading } from "../../components/account/SettingsPageHeading";
 import { Button } from "../../components/ui/Button";
 import { TextField } from "../../components/ui/TextField";
 import { useAuth } from "../../features/auth/AuthContext";
@@ -100,9 +101,10 @@ export function PrivacySettingsPage() {
   }
 
   return (
-    <div className="rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm">
-      <h1 className="font-semibold text-2xl text-midnight">Privacy and security</h1>
-      <p className="mt-1 text-neutral-600 text-sm">{user?.email}</p>
+    <div>
+      <SettingsPageHeading title="Privacy and security" />
+      <div className="px-6 py-8 lg:px-10">
+      <p className="text-body/70 text-sm">{user?.email}</p>
 
       <form className="mt-8 max-w-md space-y-3" onSubmit={(e) => void handleEmailChange(e)}>
         <h2 className="font-medium text-midnight text-sm">Email</h2>
@@ -189,6 +191,7 @@ export function PrivacySettingsPage() {
           {signingOutEverywhere ? "Signing out…" : "Sign out of all devices"}
         </Button>
       </section>
+      </div>
     </div>
   );
 }

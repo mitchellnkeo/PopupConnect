@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>freqnt — user testing guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --midnight: #172e50;
+      --primary: #cc3d00;
+      --teal: #0f766e;
+      --teal-soft: #ccfbf1;
+      --starlight: #eef4f7;
+      --paper: #ffffff;
+      --line: #d7dee6;
+      --body: #334155;
+      --muted: #64748b;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--paper);
+      color: var(--body);
+      font-family: "Mona Sans", "Segoe UI", sans-serif;
+      font-size: 10.5pt;
+      line-height: 1.45;
+    }
+
+    @page {
+      size: letter;
+      margin: 0.65in 0.7in 0.75in;
+    }
+
+    .cover {
+      background: var(--midnight);
+      color: white;
+      padding: 28px 32px 26px;
+      margin: -8px -8px 22px;
+      border-radius: 0 0 18px 18px;
+    }
+    .cover .eyebrow {
+      font-size: 10pt;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #9fd5d1;
+      font-weight: 600;
+    }
+    .cover h1 {
+      margin: 8px 0 6px;
+      font-size: 28pt;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+    }
+    .cover p {
+      margin: 0;
+      max-width: 36rem;
+      color: #dbe7ea;
+      font-size: 11pt;
+    }
+    .cover a { color: #9fd5d1; }
+
+    h2 {
+      color: var(--midnight);
+      font-size: 13.5pt;
+      margin: 1.5rem 0 0.55rem;
+      padding-bottom: 0.25rem;
+      border-bottom: 2px solid var(--teal);
+      page-break-after: avoid;
+    }
+    h3 {
+      color: var(--midnight);
+      font-size: 11pt;
+      margin: 1rem 0 0.4rem;
+      page-break-after: avoid;
+    }
+    p { margin: 0.4rem 0 0.55rem; }
+    strong { color: var(--midnight); }
+    a { color: var(--teal); text-decoration: none; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 8.8pt;
+      background: var(--starlight);
+      padding: 0.05em 0.35em;
+      border-radius: 4px;
+      color: var(--midnight);
+    }
+
+    .callout {
+      border-left: 4px solid var(--primary);
+      background: #fff4ef;
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+      margin: 0.7rem 0;
+    }
+    .callout.warn {
+      border-left-color: var(--teal);
+      background: #f0faf8;
+    }
+    .password {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: var(--midnight);
+      color: white;
+      padding: 4px 10px;
+      border-radius: 6px;
+      letter-spacing: 0.02em;
+      font-size: 10.5pt;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.45rem 0 0.9rem;
+      font-size: 9.4pt;
+      page-break-inside: auto;
+    }
+    thead { display: table-header-group; }
+    tr { page-break-inside: avoid; }
+    th {
+      text-align: left;
+      background: var(--midnight);
+      color: white;
+      font-weight: 600;
+      padding: 7px 8px;
+    }
+    td {
+      padding: 7px 8px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    tbody tr:nth-child(even) td { background: var(--starlight); }
+    td:first-child { white-space: nowrap; font-weight: 600; color: var(--midnight); width: 2.4rem; }
+    .accounts td:first-child { width: auto; }
+
+    .meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+      margin: 0.8rem 0 1rem;
+    }
+    .meta div {
+      background: var(--starlight);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .meta .label {
+      display: block;
+      font-size: 8pt;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .meta strong { display: block; margin-top: 3px; font-size: 10.5pt; }
+
+    ol.cheat { margin: 0.4rem 0 0; padding-left: 1.2rem; }
+    ol.cheat li { margin: 0.25rem 0; }
+    ul.gaps { margin: 0.3rem 0 0; padding-left: 1.15rem; }
+    ul.gaps li { margin: 0.2rem 0; }
+
+    footer.note {
+      margin-top: 1.4rem;
+      padding-top: 0.6rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 8.5pt;
+    }
+  </style>
+</head>
+<body>
+  <header class="cover">
+    <div class="eyebrow">Internal · user testing</div>
+    <h1>FREQNT</h1>
+    <p>A thorough pass over everything live today. Test on <a href="https://freqnt.club">freqnt.club</a>. Sentence copy is <em>freqnt</em>; the wordmark is FREQNT.</p>
+  </header>
+
+  <div class="meta">
+    <div>
+      <span class="label">Site</span>
+      <strong>https://freqnt.club</strong>
+    </div>
+    <div>
+      <span class="label">Shared password</span>
+      <strong class="password">FreqntTest-2026!</strong>
+    </div>
+    <div>
+      <span class="label">Quote this listing</span>
+      <strong>Kaimuki Test Kitchen</strong>
+    </div>
+  </div>
+
+  <p>Use <strong>two browsers</strong> (or a window + a private window). One account cannot play both sides of the same quote. Always quote <a href="https://freqnt.club/vendor/kaimuki-test-kitchen">/vendor/kaimuki-test-kitchen</a> — sample names like Aki Matcha will not land in the vendor inbox.</p>
+
+  <div class="callout">
+    <strong>Do not</strong> change the shared password, email, or unpublish Kaimuki Test Kitchen. You may send messages and move quote statuses; that is the point of the pass. Card checkout is <strong>not</strong> built — after confirm, arrange the deposit off-platform, then tap <strong>Mark deposit arranged</strong>.
+  </div>
+
+  <h2>Test accounts</h2>
+  <table class="accounts">
+    <thead>
+      <tr><th>Role</th><th>Email</th><th>What this account is for</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Vendor</td>
+        <td><code>frqnt-vendor@gmail.com</code></td>
+        <td>Owns Kaimuki Test Kitchen. Incoming quotes, confirm/decline, listing + QR.</td>
+      </tr>
+      <tr>
+        <td>Planner</td>
+        <td><code>frqnt-planner@gmail.com</code></td>
+        <td>Discover, quote, message, calendar, deposit → booked.</td>
+      </tr>
+      <tr>
+        <td>Host</td>
+        <td><code>frqnt-host@gmail.com</code></td>
+        <td>Space-owner home. Host listings are not a booking surface yet.</td>
+      </tr>
+      <tr>
+        <td>Admin</td>
+        <td><code>frqnt-admin@gmail.com</code></td>
+        <td>Every role dashboard, once the admin allowlist is on production.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>How to run this</h2>
+  <table class="accounts">
+    <thead>
+      <tr><th>If you have…</th><th>Do this</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>~25 minutes</td><td><strong>A + C + D</strong> — discovery, planner quote, vendor confirm through booked</td></tr>
+      <tr><td>~45 minutes</td><td>Add <strong>B</strong> (auth), <strong>E</strong> (listing editor + QR), <strong>F–G</strong> (host + admin), <strong>I</strong> (edges)</td></tr>
+      <tr><td>Full pass</td><td>Everything below, including stubs so you know what is empty on purpose</td></tr>
+    </tbody>
+  </table>
+  <p>For each fail, note: role, URL, what you tapped, expected, actual, screenshot.</p>
+
+  <h2>A. Logged out — home, search, listing (~8 min)</h2>
+  <p>Start signed out (private window).</p>
+  <table>
+    <thead><tr><th>#</th><th>Action</th><th>Pass if</th></tr></thead>
+    <tbody>
+      <tr><td>A1</td><td>Open freqnt.club</td><td>Home loads. Header: Vendors / Venues pill, Login, Join Freqnt.</td></tr>
+      <tr><td>A2</td><td>Venues selected (default home <code>/</code>)</td><td>Headline is about finding a place to gather. Highlights venues, not vendors.</td></tr>
+      <tr><td>A3</td><td>Click Vendors in the pill</td><td>Goes to <code>/vendors</code> (Find vendors home), not a search-results list.</td></tr>
+      <tr><td>A4</td><td>Click Venues again</td><td>Back to venue home, not explore results.</td></tr>
+      <tr><td>A5</td><td>From vendors home, run a search</td><td><code>/explore</code> with a list + map.</td></tr>
+      <tr><td>A6</td><td>Type a location (e.g. Honolulu) and search</td><td>Results sort/filter by that area. Map markers match the list.</td></tr>
+      <tr><td>A7</td><td>Pan the map, tap Search this area</td><td>Results refresh for the new map center.</td></tr>
+      <tr><td>A8</td><td>Use Sort and Filters</td><td>List updates. Clear filters restores a wider set.</td></tr>
+      <tr><td>A9</td><td>Phone-width window: list / map tabs</td><td>Each tab shows the matching view.</td></tr>
+      <tr><td>A10</td><td>Click a map marker</td><td>Vendor preview opens.</td></tr>
+      <tr><td>A11</td><td>Open Kaimuki Test Kitchen</td><td>Empty sections stay hidden. Packages open a detail popout.</td></tr>
+      <tr><td>A12</td><td>Tap Sign in to request quote</td><td>Sign-in, with a path back toward the quote after login.</td></tr>
+      <tr><td>A13</td><td>From the listing, tap Message while logged out</td><td>Sign-in (or a prompt to save a quote first after login).</td></tr>
+      <tr><td>A14</td><td>Open Login and Join Freqnt</td><td>Auth screens load. Pill stays. Continue with Google and Forgot password? are visible.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>B. Auth screens (~5 min)</h2>
+  <p>Stay on the shared accounts. Do not submit a new password on Privacy, and do not finish Join Freqnt as a new user unless you use your own email (see B5).</p>
+  <table>
+    <thead><tr><th>#</th><th>Action</th><th>Pass if</th></tr></thead>
+    <tbody>
+      <tr><td>B1</td><td>Sign in as planner</td><td>Header swaps Login/Join for messages, calendar, avatar menu. Pill stays.</td></tr>
+      <tr><td>B2</td><td>Sign out</td><td>Back to Login / Join Freqnt.</td></tr>
+      <tr><td>B3</td><td>Sign in as vendor</td><td>Lands on the vendor dashboard, not the planner home.</td></tr>
+      <tr><td>B4</td><td>Forgot password with <code>frqnt-planner@gmail.com</code></td><td>Confirmation copy appears (Gmail for that address may not exist — the form should still succeed).</td></tr>
+      <tr><td>B5</td><td>Optional — your own email: Join Freqnt → Welcome</td><td>Welcome asks vendor vs host, then business details. Do not do this on a shared <code>frqnt-*</code> inbox.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>C. Planner — quote through booked (~15 min)</h2>
+  <p>Planner window. Vendor window ready for D after you submit.</p>
+  <table>
+    <thead><tr><th>#</th><th>Action</th><th>Pass if</th></tr></thead>
+    <tbody>
+      <tr><td>C1</td><td>Signed in as planner, open <code>/account</code></td><td>Planner home: upcoming quotes, Explore vendors, My events.</td></tr>
+      <tr><td>C2</td><td>Kaimuki Test Kitchen → Request quote</td><td>Build your quote is editable. Deposit and total update.</td></tr>
+      <tr><td>C3</td><td>Future Honolulu date, Pop-up tasting menu, save draft</td><td>Redirect to My events. Status Saved.</td></tr>
+      <tr><td>C4</td><td>Continue building → Request quote</td><td>Confirmation: Submitted! Next steps mention vendor review.</td></tr>
+      <tr><td>C5</td><td>Header calendar</td><td>Event is on the date. Month / Week / List work. Export CSV downloads a file.</td></tr>
+      <tr><td>C6</td><td>Header messages</td><td>A thread for this quote. Send: “Can we start 30 minutes earlier?”</td></tr>
+      <tr><td>C7</td><td>Planner home</td><td>Quote in upcoming quotes with View quote / Message.</td></tr>
+      <tr><td>C8</td><td>Pause for D4 (vendor confirms)</td><td>Status Confirmed. Thread shows “This quote was confirmed.”</td></tr>
+      <tr><td>C9</td><td>View deposit</td><td>Deposit vs total. Message the vendor. No card form.</td></tr>
+      <tr><td>C10</td><td>Message, then Mark deposit arranged</td><td>Heading Deposit arranged. Status Booked. Thread notes the deposit.</td></tr>
+      <tr><td>C11</td><td>Planner home + My events + calendar</td><td>Booked / View booking. Date still on the calendar.</td></tr>
+    </tbody>
+  </table>
+  <p>Unread: after the vendor replies, the header envelope can show a count (refresh if needed). Opening the thread clears it.</p>
+
+  <h2>D. Vendor — inbox, confirm, listing (~10 min)</h2>
+  <p>Vendor window. Start after C4 (quote submitted).</p>
+  <table>
+    <thead><tr><th>#</th><th>Action</th><th>Pass if</th></tr></thead>
+    <tbody>
+      <tr><td>D1</td><td>Sign in as vendor, <code>/account</code></td><td>Vendor dashboard with incoming quotes and Open requests / Deposit due / Booked.</td></tr>
+      <tr><td>D2</td><td>Incoming quotes</td><td>Jordan Lee with date, package, total.</td></tr>
+      <tr><td>D3</td><td>Message on that row</td><td>Same thread. Planner’s note is there. Reply.</td></tr>
+      <tr><td>D4</td><td>Confirm</td><td>Status Confirmed. Deposit due increments. Planner can open deposit.</td></tr>
+      <tr><td>D5</td><td>After C10, or Mark deposit arranged yourself</td><td>Status Booked. Booked count increments.</td></tr>
+      <tr><td>D6</td><td>View public profile</td><td>Listing matches the editor.</td></tr>
+      <tr><td>D7</td><td>Share listing QR</td><td>Dialog with a QR for the listing URL.</td></tr>
+      <tr><td>D8</td><td>My events → List → Incoming</td><td>Confirmed/booked rows appear. Confirm/decline also work here.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>E. Vendor listing editor (~5 min)</h2>
+  <div class="callout warn">Stay vendor. <strong>Do not unpublish. Do not change the slug</strong> (<code>kaimuki-test-kitchen</code>). Put the about text back if you added junk.</div>
+  <table>
+    <thead><tr><th>#</th><th>Action</th><th>Pass if</th></tr></thead>
+    <tbody>
+      <tr><td>E1</td><td><code>/account/settings/vendor</code></td><td>Editor loads. Published is on.</td></tr>
+      <tr><td>E2</td><td>Edit About → save</td><td>“Vendor profile saved.” Public listing updates after refresh.</td></tr>
+      <tr><td>E3</td><td>Confirm Pop-up tasting menu is $850 / deposit $200</td><td>Quote form still uses this package.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>F. Host (~3 min)</h2>
+  <table>
+    <thead><tr><th>#</th><th>Action</th><th>Pass if</th></tr></thead>
+    <tbody>
+      <tr><td>F1</td><td>Sign in as <code>frqnt-host@gmail.com</code></td><td>Planner-style home with host / space copy. Space listings are not connected yet.</td></tr>
+      <tr><td>F2</td><td><code>/account/host</code></td><td>Host dashboard route opens.</td></tr>
+      <tr><td>F3</td><td>Header messages / events</td><td>Same surfaces as other signed-in users.</td></tr>
+      <tr><td>F4</td><td>Settings tabs</td><td>Profile, Privacy, Messages, Docs. No Vendor profile tab.</td></tr>
+    </tbody>
+  </table>
+  <p>Do not fail the session if you cannot list or book a space you own. That is not built.</p>
+
+  <h2>G. Admin (~3 min)</h2>
+  <p>Sign in as <code>frqnt-admin@gmail.com</code>.</p>
+  <table>
+    <thead><tr><th>#</th><th>Action</th><th>Pass if</th></tr></thead>
+    <tbody>
+      <tr><td>G1</td><td><code>/account</code></td><td>Admin home with vendor, planner, and host cards. If you only get a vendor home, the allowlist is not on production yet — note it and skip G2–G4.</td></tr>
+      <tr><td>G2</td><td>Open each dashboard card</td><td>Pages open without a role error.</td></tr>
+      <tr><td>G3</td><td><code>/account/settings/vendor</code></td><td>Vendor editor is available to admin.</td></tr>
+      <tr><td>G4</td><td><code>/welcome</code></td><td>Admin can replay onboarding. Do not overwrite Kaimuki Test Kitchen. Back out if needed.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>H. Account settings (~4 min)</h2>
+  <p>Use planner unless noted. Do not change password or email on these shared accounts.</p>
+  <table>
+    <thead><tr><th>#</th><th>Action</th><th>Pass if</th></tr></thead>
+    <tbody>
+      <tr><td>H1</td><td><code>/account/settings/profile</code></td><td>Display name and roles. Photo upload is not set up. Revert display name if you changed it.</td></tr>
+      <tr><td>H2</td><td><code>/account/settings/privacy</code></td><td>Email, password, sign out everywhere. Open only — do not submit new credentials.</td></tr>
+      <tr><td>H3</td><td><code>/account/settings/docs</code></td><td>Placeholder: docs will live in Storage.</td></tr>
+      <tr><td>H4</td><td><code>/account/settings/messages</code></td><td>Threads are quote-backed. Message without a quote asks you to build one first.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>I. Edges and extra quotes (~8 min)</h2>
+  <p>Planner submits a second quote to Kaimuki Test Kitchen (different date).</p>
+  <table>
+    <thead><tr><th>#</th><th>Action</th><th>Pass if</th></tr></thead>
+    <tbody>
+      <tr><td>I1</td><td>Vendor Decline</td><td>Cancelled. No deposit due. Thread: “This quote was declined.”</td></tr>
+      <tr><td>I2</td><td>Deposit on a quote still Under review</td><td>Waiting on the vendor. No Mark deposit arranged.</td></tr>
+      <tr><td>I3</td><td>Logged-out quote CTA, then sign in as planner</td><td>Return URL continues to the quote form with the vendor.</td></tr>
+      <tr><td>I4</td><td><code>/booking/review</code> while signed in</td><td>Redirects into the quote flow.</td></tr>
+      <tr><td>I5</td><td>Vendor snapshot counts</td><td>Open / deposit due / booked match the rows you moved.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>J. Known empty pages (1 min)</h2>
+  <p>Open these so testers do not file them as regressions.</p>
+  <table class="accounts">
+    <thead><tr><th>URL</th><th>Expected</th></tr></thead>
+    <tbody>
+      <tr><td><code>/where</code>, <code>/where/results</code></td><td>Title-only shells</td></tr>
+      <tr><td><code>/when</code>, <code>/when/results</code></td><td>Title-only shells</td></tr>
+      <tr><td><code>/about</code>, <code>/about/contact</code>, <code>/about/social</code></td><td>Title-only shells</td></tr>
+      <tr><td><code>/account/settings/docs</code></td><td>Placeholder</td></tr>
+      <tr><td>Footer Contact / Privacy / Terms if they stub or 404</td><td>Note it; not part of the booking loop</td></tr>
+    </tbody>
+  </table>
+
+  <h2>What should not be treated as a bug</h2>
+  <ul class="gaps">
+    <li>No Stripe / card fields on deposit</li>
+    <li>My docs and avatar upload not implemented</li>
+    <li><code>/where</code>, <code>/when</code>, <code>/about</code> empty title pages</li>
+    <li>Host cannot publish a bookable space yet</li>
+    <li>No email/SMS on confirm — only in-app status, thread notes, header unread</li>
+    <li>Sample catalog vendors do not notify <code>frqnt-vendor@gmail.com</code></li>
+    <li>Forgot-password mail may not arrive if those Gmail inboxes were never created</li>
+    <li><code>frqnt-admin</code> may not see the admin chooser until the allowlist deploy is live</li>
+  </ul>
+
+  <h2>Happy-path cheat sheet</h2>
+  <ol class="cheat">
+    <li>Private window: venues home → vendors home → explore → Kaimuki Test Kitchen.</li>
+    <li>Planner signs in → Request quote → save draft → submit → message.</li>
+    <li>Vendor signs in → incoming → message → Confirm.</li>
+    <li>Planner → View deposit → Mark deposit arranged → Booked on calendar.</li>
+    <li>Vendor → Share listing QR.</li>
+  </ol>
+  <p>That is the product loop. Everything else in this guide is coverage around it.</p>
+
+  <footer class="note">freqnt · user testing guide · https://freqnt.club · Source: docs/USER_TESTING.md</footer>
+</body>
+</html>

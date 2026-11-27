@@ -150,11 +150,11 @@ export function UserAccountMenu({ variant = "default", className = "" }: UserAcc
               ) : null}
               <Link
                 role="menuitem"
-                to="/account/settings/profile"
+                to="/account/settings/quotes"
                 className={itemClass}
                 onClick={() => setOpen(false)}
               >
-                My profile
+                All quotes
               </Link>
               <Link
                 role="menuitem"
@@ -162,7 +162,15 @@ export function UserAccountMenu({ variant = "default", className = "" }: UserAcc
                 className={itemClass}
                 onClick={() => setOpen(false)}
               >
-                My events
+                Calendar
+              </Link>
+              <Link
+                role="menuitem"
+                to="/account/settings/profile"
+                className={itemClass}
+                onClick={() => setOpen(false)}
+              >
+                Account settings
               </Link>
               {admin ? null : (
                 <Link
@@ -171,7 +179,7 @@ export function UserAccountMenu({ variant = "default", className = "" }: UserAcc
                   className={itemClass}
                   onClick={() => setOpen(false)}
                 >
-                  Account settings
+                  My account
                 </Link>
               )}
               <button type="button" role="menuitem" className={itemClass} onClick={() => void handleSignOut()}>

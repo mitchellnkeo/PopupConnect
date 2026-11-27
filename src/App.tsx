@@ -10,6 +10,7 @@ import { AccountHomePage } from "./pages/account/AccountHomePage";
 import { PlannerAccountPage } from "./pages/account/PlannerAccountPage";
 import { VendorAccountPage } from "./pages/account/VendorAccountPage";
 import { AccountPlaceholderPage } from "./pages/account/AccountPlaceholderPage";
+import { AllQuotesPage } from "./pages/account/AllQuotesPage";
 import { EventsPage } from "./pages/account/EventsPage";
 import { MessagesPage } from "./pages/account/MessagesPage";
 import { PrivacySettingsPage } from "./pages/account/PrivacySettingsPage";
@@ -44,8 +45,7 @@ function AccountSettingsGate() {
   const preview =
     import.meta.env.DEV &&
     params.get("preview") === "1" &&
-    (pathname.startsWith("/account/settings/events") ||
-      pathname.startsWith("/account/settings/messages"));
+    pathname.startsWith("/account/settings");
   if (preview) return <AccountLayout />;
   return (
     <ProtectedRoute>
@@ -107,7 +107,8 @@ export function App() {
       />
 
       <Route path="account/settings" element={<AccountSettingsGate />}>
-        <Route index element={<Navigate to="profile" replace />} />
+        <Route index element={<Navigate to="quotes" replace />} />
+        <Route path="quotes" element={<AllQuotesPage />} />
         <Route path="profile" element={<ProfilePage />} />
         <Route
           path="vendor"
@@ -124,8 +125,44 @@ export function App() {
           path="docs"
           element={
             <AccountPlaceholderPage
-              title="My docs"
+              title="Statements & documents"
               description="Uploaded documents will be stored in Supabase Storage and listed here."
+            />
+          }
+        />
+        <Route
+          path="pricing"
+          element={
+            <AccountPlaceholderPage
+              title="All quotes & pricing"
+              description="Package pricing and quote totals will live here once this screen is designed."
+            />
+          }
+        />
+        <Route
+          path="linked"
+          element={
+            <AccountPlaceholderPage
+              title="Linked accounts"
+              description="Bank and payout connections will be added when payment is wired up."
+            />
+          }
+        />
+        <Route
+          path="transactions"
+          element={
+            <AccountPlaceholderPage
+              title="Transaction history"
+              description="Deposits and payouts will appear here after payment is live."
+            />
+          }
+        />
+        <Route
+          path="team"
+          element={
+            <AccountPlaceholderPage
+              title="My team"
+              description="Invite teammates and assign roles once this screen is designed."
             />
           }
         />

@@ -28,7 +28,7 @@ export function HeaderUtilityNav({ variant = "default" }: HeaderUtilityNavProps)
           </span>
         ) : null}
       </Link>
-      <Link to="/account/settings/events" className={linkClass} aria-label="My events">
+      <Link to="/account/settings/events" className={linkClass} aria-label="Calendar">
         <IconCalendar className="size-6" />
       </Link>
     </nav>

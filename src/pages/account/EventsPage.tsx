@@ -9,6 +9,7 @@ import {
   UpcomingEventCards,
   type EventsView,
 } from "../../components/account/EventsCalendar";
+import { SettingsPageHeading } from "../../components/account/SettingsPageHeading";
 import { StatusBadge } from "../../components/ui/StatusBadge";
 import { Tabs } from "../../components/ui/Tabs";
 import { useAuth } from "../../features/auth/AuthContext";
@@ -283,15 +284,14 @@ export function EventsPage() {
   }
 
   return (
-    <div className="space-y-8">
-      <div>
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <h1 className="font-semibold text-2xl text-midnight">My events</h1>
-          <EventsExportButton disabled={all.length === 0} onClick={exportCsv} />
-        </div>
-        <p className="mt-2 text-neutral-600 text-sm leading-relaxed">
+    <div>
+      <SettingsPageHeading title="Calendar" />
+      <div className="space-y-8 px-6 py-6 lg:px-10">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="text-body/70 text-sm leading-relaxed">
           Quotes land on this calendar as you save them. Export a CSV to share dates offline.
         </p>
+        <EventsExportButton disabled={all.length === 0} onClick={exportCsv} />
       </div>
 
       {error ? <p className="text-primary text-sm">{error}</p> : null}
@@ -405,6 +405,7 @@ export function EventsPage() {
           ) : null}
         </>
       ) : null}
+      </div>
     </div>
   );
 }

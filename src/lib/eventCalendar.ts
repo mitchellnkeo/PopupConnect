@@ -122,11 +122,15 @@ export function relativeDayLabel(iso: string, fromIso = todayIso()) {
 export function eventTimes(reservation: Reservation) {
   const { startTime, endTime } = parseDurationTimes(reservation.duration);
   const durationMatch = reservation.duration?.match(/\(([^)]+)\)/);
+  const hours = durationMatch?.[1]?.trim();
+  const range =
+    startTime && endTime ? `${formatTimeLabel(startTime)} – ${formatTimeLabel(endTime)}` : "Time to be confirmed";
   return {
     start: startTime ? formatTimeLabel(startTime) : "—",
     end: endTime ? formatTimeLabel(endTime) : "—",
-    duration: durationMatch?.[1] ?? formatDurationLabel(startTime, endTime),
-    range: startTime && endTime ? `${formatTimeLabel(startTime)} – ${formatTimeLabel(endTime)}` : "Time to be confirmed",
+    duration: hours ?? formatDurationLabel(startTime, endTime),
+    range,
+    scheduled: hours && range !== "Time to be confirmed" ? `${range} (${hours})` : range,
   };
 }
 
@@ -228,7 +232,7 @@ export function demoReservations(): Reservation[] {
       duration: "11:00 AM – 8:30 PM (9.5 hours)",
       guest_count: 40,
       package_name: "Ceremony tasting",
-      add_ons: null,
+      add_ons: "Oat milk, extra ceremonial grade",
       deposit_amount: 200,
       total_amount: 850,
       guest_last_read_at: null,
@@ -301,6 +305,7 @@ export function demoReservations(): Reservation[] {
 
 export function demoIncomingReservations(): Reservation[] {
   const [first, second] = demoReservations();
+  const past = toDateInputValue(new Date(Date.now() - 12 * 86_400_000));
   return [
     {
       ...second,
@@ -321,6 +326,16 @@ export function demoIncomingReservations(): Reservation[] {
       status: "confirmed",
       event_date: second.event_date,
       package_name: "Ceremony tasting",
+      add_ons: "CEO wants a drink with custom name, team member will provide stickers for cups",
+    },
+    {
+      ...second,
+      id: "demo-in-4",
+      guest_id: "guest-a",
+      status: "cancelled",
+      event_date: past,
+      package_name: "Omakase bar",
+      add_ons: "Vegan",
     },
   ];
 }
