@@ -7,7 +7,7 @@ import type { Reservation } from "../../types/database";
 import { IconFlag } from "./accountIcons";
 
 const badgeClass = {
-  new: "bg-blue-500 text-white",
+  new: "bg-blue-400 text-white",
   confirmed: "bg-green-400 text-white",
   rejected: "bg-red-500 text-white",
   saved: "bg-gray-400 text-white",

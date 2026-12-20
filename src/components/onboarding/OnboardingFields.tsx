@@ -207,14 +207,14 @@ export function OnboardingNav({
   nextBusy,
 }: OnboardingNavProps) {
   const nextClass =
-    "inline-flex min-h-10 max-h-10 items-center justify-center rounded bg-primary px-3 py-[5.5px] text-[19px] text-white transition hover:bg-primary-hover disabled:pointer-events-none disabled:opacity-40";
+    "inline-flex min-h-10 max-h-10 items-center justify-center rounded bg-primary px-3 py-[5.5px] text-lg text-white transition hover:bg-primary-hover disabled:pointer-events-none disabled:opacity-40";
 
   return (
     <div className="flex w-full items-center justify-between pt-[18px]">
       <button
         type="button"
         onClick={onBack}
-        className="inline-flex min-h-10 max-h-10 items-center justify-center rounded border-2 border-primary bg-white px-3 py-[5.5px] text-[19px] text-primary transition hover:bg-teal-100"
+        className="inline-flex min-h-10 max-h-10 items-center justify-center rounded border-2 border-primary bg-white px-3 py-[5.5px] text-lg text-primary transition hover:border-primary-hover hover:text-primary-hover"
       >
         Back
       </button>

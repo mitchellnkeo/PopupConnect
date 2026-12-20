@@ -6,7 +6,7 @@ type Variant = "primary" | "secondary" | "tertiary";
 const variants: Record<Variant, string> = {
   primary: btnPrimaryPill,
   secondary: btnSecondaryOutline,
-  tertiary: "rounded-full px-5 py-2 text-sm font-medium text-primary transition hover:bg-starlight/50",
+  tertiary: "rounded px-5 py-2 text-sm font-medium text-primary transition hover:bg-primary/10 hover:text-primary-hover",
 };
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {

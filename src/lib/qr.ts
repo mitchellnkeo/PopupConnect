@@ -1,11 +1,12 @@
 import QRCode from "qrcode";
+import { BRAND_MIDNIGHT } from "../config/brand";
 
 export async function qrDataUrl(value: string) {
   return QRCode.toDataURL(value, {
     width: 360,
     margin: 1,
     color: {
-      dark: "#172e50",
+      dark: BRAND_MIDNIGHT,
       light: "#ffffff",
     },
   });

@@ -1,31 +1,130 @@
 @import "tailwindcss";
 @import "@fontsource-variable/mona-sans/wght.css";
 
+/* FREQNT design tokens — KDM-17 / Figma Rr4R0eC6SzVheNO8Nlgxty */
 @theme {
   --font-sans: "Mona Sans Variable", "Mona Sans", ui-sans-serif, system-ui, sans-serif;
 
-  --color-primary: #009c9f;
-  --color-primary-hover: #00787a;
-  --color-teal-100: #ecf8f9;
-  --color-teal-600: #00787a;
-  --color-teal-800: #003233;
+  /* Semantic (Palette onLight) */
+  --color-primary: #008285;
+  --color-primary-hover: #005557;
+  --color-ocean: #3174a8;
   --color-midnight: #172e50;
+  --color-body: #102440;
   --color-starlight: #ffdfa6;
   --color-cream: #f5ede0;
-  --color-body: #102440;
-  --color-accent: #c94b1f;
-  --color-orange-100: #fde5cc;
-  --color-orange-800: #6b1500;
-  --color-blue-100: #e0eef7;
-  --color-blue-500: #3174a8;
-  --color-green-400: #529e5c;
-  --color-red-500: #a81810;
+  --color-accent: #cc3d00;
+  --color-surface: #f7f7f9;
   --color-border: #e2e1e5;
+  --color-divider: #dcddd8;
+  --color-success: #367a3e;
+  --color-error: #a81810;
+  --color-warning: #e8560a;
+  --color-info: #747279;
+  --color-link: #008285;
+
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  /* Teal */
+  --color-teal-100: #ecf8f9;
+  --color-teal-200: #c8eeef;
+  --color-teal-300: #85dfe0;
+  --color-teal-400: #3cc4c7;
+  --color-teal-500: #009c9f;
+  --color-teal-600: #008285;
+  --color-teal-700: #005557;
+  --color-teal-800: #003233;
+
+  /* Blue */
+  --color-blue-100: #e0eef7;
+  --color-blue-200: #a8c8e0;
+  --color-blue-300: #6a9ec4;
+  --color-blue-400: #3174a8;
+  --color-blue-500: #275478;
+  --color-blue-600: #1e3d62;
+  --color-blue-700: #172e50;
+  --color-blue-800: #102440;
+
+  /* Gray */
+  --color-gray-100: #f7f7f9;
+  --color-gray-200: #e2e1e5;
   --color-gray-300: #c4c2c7;
   --color-gray-400: #a09da3;
   --color-gray-500: #747279;
-  --color-divider: #dcddd8;
-  --color-surface: #f7f7f9;
+  --color-gray-600: #4a4850;
+  --color-gray-700: #3a3840;
+  --color-gray-800: #252428;
+
+  /* Orange */
+  --color-orange-100: #fde5cc;
+  --color-orange-200: #f9bf96;
+  --color-orange-300: #f59e62;
+  --color-orange-400: #f07830;
+  --color-orange-500: #e8560a;
+  --color-orange-600: #cc3d00;
+  --color-orange-700: #9e2500;
+  --color-orange-800: #6b1500;
+
+  /* Green */
+  --color-green-100: #e5f6e8;
+  --color-green-200: #b8dfc0;
+  --color-green-300: #84c18d;
+  --color-green-400: #529e5c;
+  --color-green-500: #367a3e;
+  --color-green-600: #27622f;
+  --color-green-700: #1a4822;
+  --color-green-800: #0f3016;
+
+  /* Red */
+  --color-red-100: #fad8d8;
+  --color-red-200: #eda09a;
+  --color-red-300: #e07268;
+  --color-red-400: #d03e32;
+  --color-red-500: #a81810;
+  --color-red-600: #8c120d;
+  --color-red-700: #6e0e07;
+  --color-red-800: #500a04;
+
+  /* Yellow */
+  --color-yellow-100: #fff5e3;
+  --color-yellow-200: #ffdfa6;
+  --color-yellow-300: #f4c571;
+  --color-yellow-400: #e6a634;
+  --color-yellow-500: #da9828;
+  --color-yellow-600: #cb870e;
+  --color-yellow-700: #a97010;
+  --color-yellow-800: #955f00;
+
+  /* Brown */
+  --color-brown-100: #f3e6d3;
+  --color-brown-200: #dcc4a8;
+  --color-brown-300: #c4a080;
+  --color-brown-400: #a8795a;
+  --color-brown-500: #8c5a3c;
+  --color-brown-600: #6b4132;
+  --color-brown-700: #4a2e22;
+  --color-brown-800: #2e1f17;
+
+  /* Indigo */
+  --color-indigo-100: #e5e7fa;
+  --color-indigo-200: #bcbee6;
+  --color-indigo-300: #9599d0;
+  --color-indigo-400: #6e74c0;
+  --color-indigo-500: #4e55b0;
+  --color-indigo-600: #373ea2;
+  --color-indigo-700: #201480;
+  --color-indigo-800: #141858;
+
+  /* Pink */
+  --color-pink-100: #f8e4e6;
+  --color-pink-200: #ebbcc0;
+  --color-pink-300: #d6939a;
+  --color-pink-400: #c16a70;
+  --color-pink-500: #a84d55;
+  --color-pink-600: #883040;
+  --color-pink-700: #6e2836;
+  --color-pink-800: #5e2028;
 
   --color-neutral-50: #fafaf9;
   --color-neutral-100: #f5f5f4;
@@ -34,13 +133,39 @@
   --color-neutral-700: #44403c;
   --color-neutral-900: #1c1917;
 
+  /* Type — skip --text-body so it stays the body color utility */
+  --text-display: 2.5rem;
+  --text-h1: 2rem;
+  --text-h2: 1.75rem;
+  --text-h3: 1.375rem;
+  --text-h4: 1.125rem;
+  --text-copy: 1.125rem;
+  --text-copy-2: 1rem;
+  --text-copy-3: 0.875rem;
+  --text-meta: 0.75rem;
+  --text-section: 1.75rem;
+  --text-row-title: 1.375rem;
   --text-hero-sub: clamp(1rem, 1.5vw, 1.25rem);
   --text-hero: clamp(3.25rem, 8.2vw, 8rem);
+
+  --radius-sharp: 0px;
+  --radius-tiny: 2px;
+  --radius: 4px;
+  --radius-regular: 4px;
+  --radius-large: 8px;
+  --radius-soft: 12px;
+  --radius-plump: 20px;
+  --radius-round: 40px;
+
+  --shadow-level-1: 1px 1px 12px rgb(0 0 0 / 15%);
+  --shadow-level-2: 4px 4px 12px rgb(0 0 0 / 15%);
+  --shadow-level-3: 8px 8px 12px rgb(0 0 0 / 15%);
+  --shadow-level-4: 8px 8px 12px rgb(0 0 0 / 15%);
 }
 
 @layer base {
   body {
-    @apply min-h-dvh bg-neutral-50 font-sans text-neutral-900 antialiased;
+    @apply min-h-dvh bg-surface font-sans text-body antialiased;
   }
 }
 
@@ -66,12 +191,12 @@
   height: 100%;
   border: 2px solid #fff;
   border-radius: 9999px;
-  background: #172e50;
+  background: var(--color-midnight);
   box-shadow: 0 1px 4px rgb(0 0 0 / 25%);
 }
 
 .pc-marker-active span {
-  background: #009c9f;
+  background: var(--color-primary);
 }
 
 .pc-cluster {
@@ -80,7 +205,7 @@
   justify-content: center;
   border: 2px solid #fff;
   border-radius: 9999px;
-  background: #009c9f;
+  background: var(--color-primary);
   color: #fff;
   font-weight: 700;
   font-size: 13px;

@@ -28,8 +28,8 @@ export function HeaderAuthActions({ variant = "default" }: HeaderAuthActionsProp
   }
 
   const loginClass = overlay
-    ? "flex h-10 items-center rounded px-3 text-[19px] text-teal-100 transition hover:bg-white/10"
-    : "flex h-10 items-center rounded px-3 text-[19px] text-teal-800 transition hover:bg-teal-100";
+    ? "flex h-10 items-center rounded px-3 text-lg text-teal-100 transition hover:bg-white/10"
+    : "flex h-10 items-center rounded px-3 text-lg text-teal-800 transition hover:bg-teal-100";
 
   return (
     <div className="flex items-center gap-[18px]">
@@ -39,7 +39,7 @@ export function HeaderAuthActions({ variant = "default" }: HeaderAuthActionsProp
       <Link
         to="/sign-up"
         state={{ from: returnTo }}
-        className="flex h-10 items-center rounded bg-primary px-3 text-[19px] text-white transition hover:bg-primary-hover"
+        className="flex h-10 items-center rounded bg-primary px-3 text-lg text-white transition hover:bg-primary-hover"
       >
         Join Freqnt
       </Link>

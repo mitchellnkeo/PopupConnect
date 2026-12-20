@@ -1,10 +1,10 @@
 type StatusBadgeTone = "success" | "neutral" | "warning" | "danger";
 
 const toneClass: Record<StatusBadgeTone, string> = {
-  success: "bg-orange-100 text-orange-800",
-  neutral: "bg-neutral-100 text-neutral-700",
-  warning: "bg-starlight text-midnight",
-  danger: "bg-primary/10 text-primary",
+  success: "bg-green-100 text-green-700",
+  neutral: "bg-gray-100 text-gray-700",
+  warning: "bg-orange-100 text-orange-800",
+  danger: "bg-red-100 text-red-700",
 };
 
 type StatusBadgeProps = {
