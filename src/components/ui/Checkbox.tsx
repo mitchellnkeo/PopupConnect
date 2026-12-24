@@ -1,4 +1,7 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
+
+const assetPathPrefix = "/assets";
+const checkmark = `${assetPathPrefix}/c349c2d569fa8b45.svg`;
 
 type CheckboxProps = {
   checked: boolean;
@@ -19,23 +22,43 @@ export function Checkbox({
   disabled,
   name,
 }: CheckboxProps) {
+  const [checkmarkFailed, setCheckmarkFailed] = useState(false);
+
   return (
     <label
       htmlFor={id}
-      className={`flex items-start gap-3 text-midnight text-sm ${
+      className={`flex min-h-11 items-center gap-3 text-midnight text-sm ${
         disabled ? "cursor-not-allowed opacity-60" : "cursor-pointer"
       }`}
     >
-      <input
-        id={id}
-        name={name}
-        type="checkbox"
-        checked={checked}
-        required={required}
-        disabled={disabled}
-        onChange={(e) => onChange(e.target.checked)}
-        className="mt-1 size-4 shrink-0 accent-primary"
-      />
+      <span className="relative size-6 shrink-0">
+        <input
+          id={id}
+          name={name}
+          type="checkbox"
+          checked={checked}
+          required={required}
+          disabled={disabled}
+          onChange={(e) => onChange(e.target.checked)}
+          className="peer absolute inset-0 size-6 cursor-inherit opacity-0 forced-colors:opacity-100"
+        />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none grid size-6 place-items-center rounded-sm border border-info bg-white peer-checked:border-2 peer-checked:border-primary peer-checked:bg-primary peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary forced-colors:hidden"
+        >
+          {checked && (checkmarkFailed ? (
+            <span className="text-white">✓</span>
+          ) : (
+            <img
+              src={checkmark}
+              alt=""
+              width={18}
+              height={18}
+              onError={() => setCheckmarkFailed(true)}
+            />
+          ))}
+        </span>
+      </span>
       <span>{children}</span>
     </label>
   );
