@@ -7,9 +7,10 @@ type AuthChromeProps = {
   children: React.ReactNode;
   /** Centered single column (sign-up) vs full-width main (sign-in split) */
   layout?: "centered" | "full";
+  footerVariant?: "default" | "sign-up";
 };
 
-export function AuthChrome({ children, layout = "centered" }: AuthChromeProps) {
+export function AuthChrome({ children, layout = "centered", footerVariant }: AuthChromeProps) {
   return (
     <div className="flex min-h-dvh flex-col bg-white">
       <header className="border-gray-300 border-b bg-white">
@@ -30,7 +31,7 @@ export function AuthChrome({ children, layout = "centered" }: AuthChromeProps) {
         {children}
       </main>
 
-      <LandingFooter />
+      <LandingFooter variant={footerVariant} />
     </div>
   );
 }
