@@ -1,6 +1,14 @@
 @import "tailwindcss";
 @import "@fontsource-variable/mona-sans/wght.css";
 
+@font-face {
+  font-family: "Mona Sans:Medium";
+  src: url("https://static.figma.com/font/MonaSans_wdth_wght__1") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
 /* FREQNT design tokens — KDM-17 / Figma Rr4R0eC6SzVheNO8Nlgxty */
 @theme {
   --font-sans: "Mona Sans Variable", "Mona Sans", ui-sans-serif, system-ui, sans-serif;

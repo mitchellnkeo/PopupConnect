@@ -1,5 +1,8 @@
 import { Link } from "react-router-dom";
-import { BRAND_WORDMARK } from "../../config/brand";
+import { BrandWordmark } from "./BrandWordmark";
+
+const assetPathPrefix = "/assets";
+const mark = `${assetPathPrefix}/14e4c864328fe70c.svg`;
 
 type BrandLogoProps = {
   variant?: "primary" | "onDark";
@@ -9,15 +12,21 @@ type BrandLogoProps = {
 
 export function BrandLogo({ variant = "primary", to = "/", className = "" }: BrandLogoProps) {
   const onDark = variant === "onDark";
-  const mark = onDark ? "/images/brand/logo-mark-on-dark.svg" : "/images/brand/logo-mark.svg";
 
   return (
     <Link
       to={to}
-      className={`inline-flex shrink-0 items-center gap-3 ${onDark ? "text-white" : "text-primary"} ${className}`.trim()}
+      className={`inline-flex min-h-11 shrink-0 items-center gap-3 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 ${onDark ? "text-white" : "text-primary"} ${className}`.trim()}
     >
-      <img src={mark} alt="" width={32} height={32} className="size-8" />
-      <span className="font-bold text-[28px] leading-none tracking-tight">{BRAND_WORDMARK}</span>
+      <img
+        src={mark}
+        alt=""
+        width={40}
+        height={40}
+        className={`shrink-0 -scale-x-100 ${onDark ? "brightness-0 invert" : ""}`.trim()}
+        onError={(event) => { event.currentTarget.hidden = true; }}
+      />
+      <BrandWordmark />
     </Link>
   );
 }
