@@ -44,7 +44,9 @@ export function Checkbox({
         />
         <span
           aria-hidden="true"
-          className="pointer-events-none grid size-6 place-items-center rounded-sm border border-info bg-white peer-checked:border-2 peer-checked:border-primary peer-checked:bg-primary peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary forced-colors:hidden"
+          className={`pointer-events-none grid size-6 place-items-center rounded-sm peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary forced-colors:hidden ${
+            checked ? "border-2 border-primary bg-primary" : "border border-info bg-white"
+          }`}
         >
           {checked && (checkmarkFailed ? (
             <span className="text-white">✓</span>
