@@ -29,6 +29,11 @@ export function AuthChrome({
       </header>
 
       <main
+        style={
+          layout === "sign-in"
+            ? { alignItems: "center" }
+            : { marginLeft: "0px", marginRight: "0px", alignItems: "center" }
+        }
         className={
           layout === "sign-in"
             ? "mx-auto flex w-full max-w-[675px] flex-1 flex-col justify-center py-10"
