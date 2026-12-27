@@ -52,7 +52,7 @@ function LegalBar({ variant }: { variant: LandingFooterVariant }) {
     <div className="flex flex-col gap-3 border-border border-t py-[18px] text-center text-body text-lg sm:flex-row sm:items-center sm:justify-between">
       <div className="flex flex-wrap items-center justify-center gap-3">
         <span className="text-[12px]">
-          {variant === "sign-in" ? "2027 freqnt.club" : "2026 freqnt.club"}
+          {variant === "sign-in" || variant === "sign-up" ? "2027 freqnt.club" : "2026 freqnt.club"}
         </span>
         <span className="text-[12px]" aria-hidden>·</span>
         <Link to="/about" className={legalLinkClass}>

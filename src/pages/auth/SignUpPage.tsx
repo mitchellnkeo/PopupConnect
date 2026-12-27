@@ -83,8 +83,8 @@ export function SignUpPage() {
   }
 
   return (
-    <AuthChrome layout="centered" footerVariant="sign-up" showAudienceToggle={false}>
-      <div style={{ backgroundColor: "rgba(0, 130, 133, 0.1)", boxShadow: "none" }} className={authCardClass}>
+    <AuthChrome layout="sign-up" footerVariant="sign-up" showAudienceToggle={false}>
+      <div style={{ backgroundColor: "rgba(0, 130, 133, 0.1)", boxShadow: "none" }} className={`${authCardClass} w-full`}>
         <h1 className="font-semibold text-3xl text-midnight tracking-tight">Create account</h1>
 
         <div className="mt-8">
