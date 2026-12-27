@@ -31,7 +31,7 @@ export function AuthChrome({
       <main
         className={
           layout === "sign-in"
-            ? "mx-auto flex w-full max-w-[675px] flex-1 flex-col justify-center py-10 pl-4 pr-4 sm:pl-[80px] sm:pr-[80px]"
+            ? "mx-auto flex w-full max-w-[675px] flex-1 flex-col justify-center py-10"
             : layout === "centered"
               ? "mx-auto flex w-full max-w-lg flex-1 flex-col justify-center px-4 py-10"
               : "mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 py-10 md:px-6"
