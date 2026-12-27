@@ -83,7 +83,7 @@ export function SignInPage() {
             <GoogleAuthButton nextPath={from} disabled={submitting} onError={setError} />
           </div>
 
-          <div className="my-6 flex items-center gap-3 text-neutral-500 text-xs uppercase tracking-wide">
+          <div className="my-6 flex items-center gap-3 text-body text-xs uppercase tracking-wide">
             <span className="h-px flex-1 bg-neutral-200" />
             or continue with email
             <span className="h-px flex-1 bg-neutral-200" />
