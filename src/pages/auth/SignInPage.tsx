@@ -62,7 +62,7 @@ export function SignInPage() {
   }
 
   return (
-    <AuthChrome footerVariant="sign-in" showAudienceToggle={false} compactJoinLink>
+    <AuthChrome layout="sign-in" footerVariant="sign-in" showAudienceToggle={false} compactJoinLink>
       <div className="grid flex-1 items-center">
         <div
           className={`${authCardClass} w-full`}
@@ -71,7 +71,7 @@ export function SignInPage() {
             boxShadow: "0 0 0 0 transparent, 0 0 0 0 transparent, 0 1px 2px -1px rgba(0, 0, 0, 0.1)",
           }}
         >
-          <h1 className="font-sans font-semibold text-3xl text-midnight tracking-tight">Welcome back</h1>
+          <h1 className="font-sans font-semibold text-[32px] leading-9 text-midnight tracking-tight">Welcome back</h1>
 
           {justReset ? (
             <p className="mt-3 text-midnight text-sm" role="status">

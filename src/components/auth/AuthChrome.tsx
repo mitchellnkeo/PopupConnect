@@ -5,8 +5,7 @@ import { HeaderAuthActions } from "../layout/HeaderAuthActions";
 
 type AuthChromeProps = {
   children: React.ReactNode;
-  /** Centered single column or full-width main. */
-  layout?: "centered" | "full";
+  layout?: "centered" | "full" | "sign-in";
   footerVariant?: LandingFooterVariant;
   showAudienceToggle?: boolean;
   compactJoinLink?: boolean;
@@ -31,9 +30,11 @@ export function AuthChrome({
 
       <main
         className={
-          layout === "centered"
-            ? "mx-auto flex w-full max-w-lg flex-1 flex-col justify-center px-4 py-10"
-            : "mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 py-10 md:px-6"
+          layout === "sign-in"
+            ? "mx-auto flex w-full max-w-[675px] flex-1 flex-col justify-center py-10 pl-4 pr-4 sm:pl-[80px] sm:pr-[80px]"
+            : layout === "centered"
+              ? "mx-auto flex w-full max-w-lg flex-1 flex-col justify-center px-4 py-10"
+              : "mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 py-10 md:px-6"
         }
       >
         {children}
