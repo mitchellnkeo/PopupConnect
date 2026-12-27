@@ -1,22 +1,28 @@
 import { BrandLogo } from "../brand/BrandLogo";
-import { LandingFooter } from "../landing/LandingFooter";
+import { LandingFooter, type LandingFooterVariant } from "../landing/LandingFooter";
 import { AudienceToggle } from "../layout/AudienceToggle";
 import { HeaderAuthActions } from "../layout/HeaderAuthActions";
 
 type AuthChromeProps = {
   children: React.ReactNode;
-  /** Centered single column (sign-up) vs full-width main (sign-in split) */
+  /** Centered single column or full-width main. */
   layout?: "centered" | "full";
-  footerVariant?: "default" | "sign-up";
+  footerVariant?: LandingFooterVariant;
+  showAudienceToggle?: boolean;
 };
 
-export function AuthChrome({ children, layout = "centered", footerVariant }: AuthChromeProps) {
+export function AuthChrome({
+  children,
+  layout = "centered",
+  footerVariant,
+  showAudienceToggle = true,
+}: AuthChromeProps) {
   return (
     <div className="flex min-h-dvh flex-col bg-white">
       <header className="border-gray-300 border-b bg-white">
         <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-4 px-4 py-3.5 md:px-[60px]">
           <BrandLogo />
-          <AudienceToggle />
+          {showAudienceToggle && <AudienceToggle />}
           <HeaderAuthActions />
         </div>
       </header>

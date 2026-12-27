@@ -42,7 +42,7 @@ function FooterColumn({
   );
 }
 
-function LegalBar({ compact = false }: { compact?: boolean }) {
+function LegalBar({ compact, contactUsesMonaSans }: { compact: boolean; contactUsesMonaSans: boolean }) {
   const legalTextSize = compact ? "text-[12px]" : undefined;
   const legalLinkClass = compact ? "text-[12px] hover:text-primary" : "hover:text-primary";
 
@@ -62,7 +62,7 @@ function LegalBar({ compact = false }: { compact?: boolean }) {
       <div className="flex flex-wrap items-center justify-center gap-3">
         <span className={legalTextSize}>English (US)</span>
         <span className={legalTextSize} aria-hidden>·</span>
-        <Link to="/about" className={compact ? `${legalLinkClass} font-sans` : legalLinkClass}>
+        <Link to="/about" className={contactUsesMonaSans ? `${legalLinkClass} font-sans` : legalLinkClass}>
           Contact Us
         </Link>
       </div>
@@ -70,7 +70,9 @@ function LegalBar({ compact = false }: { compact?: boolean }) {
   );
 }
 
-export function LandingFooter({ variant = "default" }: { variant?: "default" | "sign-up" }) {
+export type LandingFooterVariant = "default" | "sign-up" | "sign-in";
+
+export function LandingFooter({ variant = "default" }: { variant?: LandingFooterVariant }) {
   const isSignUp = variant === "sign-up";
 
   return (
@@ -89,7 +91,7 @@ export function LandingFooter({ variant = "default" }: { variant?: "default" | "
           <FooterColumn title="Participate" links={participate} />
           <FooterColumn title="Get to know us" links={about} />
         </div>
-        <LegalBar compact={isSignUp} />
+        <LegalBar compact={isSignUp || variant === "sign-in"} contactUsesMonaSans={isSignUp} />
       </div>
     </footer>
   );
