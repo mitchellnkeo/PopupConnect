@@ -62,10 +62,10 @@ export function SignInPage() {
   }
 
   return (
-    <AuthChrome footerVariant="sign-in" showAudienceToggle={false}>
+    <AuthChrome footerVariant="sign-in" showAudienceToggle={false} compactJoinLink>
       <div className="grid flex-1 items-center">
         <div
-          className={authCardClass}
+          className={`${authCardClass} w-full`}
           style={{
             backgroundColor: "rgba(0, 130, 133, 0.1)",
             boxShadow: "0 0 0 0 transparent, 0 0 0 0 transparent, 0 1px 2px -1px rgba(0, 0, 0, 0.1)",

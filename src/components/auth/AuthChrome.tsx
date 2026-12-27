@@ -9,6 +9,7 @@ type AuthChromeProps = {
   layout?: "centered" | "full";
   footerVariant?: LandingFooterVariant;
   showAudienceToggle?: boolean;
+  compactJoinLink?: boolean;
 };
 
 export function AuthChrome({
@@ -16,6 +17,7 @@ export function AuthChrome({
   layout = "centered",
   footerVariant,
   showAudienceToggle = true,
+  compactJoinLink,
 }: AuthChromeProps) {
   return (
     <div className="flex min-h-dvh flex-col bg-white">
@@ -23,7 +25,7 @@ export function AuthChrome({
         <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-4 px-4 py-3.5 md:px-[60px]">
           <BrandLogo />
           {showAudienceToggle && <AudienceToggle />}
-          <HeaderAuthActions />
+          <HeaderAuthActions compactJoinLink={compactJoinLink} />
         </div>
       </header>
 

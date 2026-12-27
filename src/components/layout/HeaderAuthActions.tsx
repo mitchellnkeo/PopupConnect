@@ -6,9 +6,10 @@ import { HeaderUtilityNav } from "./HeaderUtilityNav";
 
 type HeaderAuthActionsProps = {
   variant?: "overlay" | "default";
+  compactJoinLink?: boolean;
 };
 
-export function HeaderAuthActions({ variant = "default" }: HeaderAuthActionsProps) {
+export function HeaderAuthActions({ variant = "default", compactJoinLink }: HeaderAuthActionsProps) {
   const { session, loading } = useAuth();
   const location = useLocation();
   const returnTo = getReturnPath(location.pathname, location.search);
@@ -39,7 +40,11 @@ export function HeaderAuthActions({ variant = "default" }: HeaderAuthActionsProp
       <Link
         to="/sign-up"
         state={{ from: returnTo }}
-        className="flex h-10 items-center rounded bg-primary px-3 text-lg text-white transition hover:bg-primary-hover"
+        className={`flex items-center rounded bg-primary px-3 text-lg text-white transition hover:bg-primary-hover ${
+          compactJoinLink
+            ? "relative h-[36px] after:absolute after:inset-x-0 after:-inset-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+            : "h-10"
+        }`}
       >
         Join Freqnt
       </Link>
