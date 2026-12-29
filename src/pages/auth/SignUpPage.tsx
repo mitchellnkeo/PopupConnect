@@ -83,8 +83,8 @@ export function SignUpPage() {
   }
 
   return (
-    <AuthChrome layout="centered">
-      <div className={authCardClass}>
+    <AuthChrome layout="sign-up" footerVariant="sign-up" showAudienceToggle={false}>
+      <div style={{ backgroundColor: "rgba(0, 130, 133, 0.1)", boxShadow: "none", width: "675px" }} className={`${authCardClass} w-full`}>
         <h1 className="font-semibold text-3xl text-midnight tracking-tight">Create account</h1>
 
         <div className="mt-8">
@@ -100,7 +100,7 @@ export function SignUpPage() {
           />
         </div>
 
-        <div className="my-6 flex items-center gap-3 text-neutral-500 text-xs uppercase tracking-wide">
+        <div className="my-6 flex items-center gap-3 text-xs uppercase tracking-wide text-[rgba(16,_36,_64,_0.6)]">
           <span className="h-px flex-1 bg-neutral-200" />
           or continue with email
           <span className="h-px flex-1 bg-neutral-200" />

@@ -42,24 +42,31 @@ function FooterColumn({
   );
 }
 
-function LegalBar() {
+function LegalBar({ variant }: { variant: LandingFooterVariant }) {
+  const compact = variant !== "default";
+  const contactUsesMonaSans = variant === "sign-up";
+  const legalTextSize = compact ? "text-[12px]" : undefined;
+  const legalLinkClass = compact ? "text-[12px] hover:text-primary" : "hover:text-primary";
+
   return (
     <div className="flex flex-col gap-3 border-border border-t py-[18px] text-center text-body text-lg sm:flex-row sm:items-center sm:justify-between">
       <div className="flex flex-wrap items-center justify-center gap-3">
-        <span>2026 freqnt.club</span>
-        <span aria-hidden>·</span>
-        <Link to="/about" className="hover:text-primary">
+        <span className="text-[12px]">
+          {variant === "sign-in" || variant === "sign-up" ? "2027 freqnt.club" : "2026 freqnt.club"}
+        </span>
+        <span className="text-[12px]" aria-hidden>·</span>
+        <Link to="/about" className={legalLinkClass}>
           Privacy
         </Link>
-        <span aria-hidden>·</span>
-        <Link to="/about" className="hover:text-primary">
+        <span className={legalTextSize} aria-hidden>·</span>
+        <Link to="/about" className={legalLinkClass}>
           Terms
         </Link>
       </div>
       <div className="flex flex-wrap items-center justify-center gap-3">
-        <span>English (US)</span>
-        <span aria-hidden>·</span>
-        <Link to="/about" className="hover:text-primary">
+        <span className={legalTextSize}>English (US)</span>
+        <span className={legalTextSize} aria-hidden>·</span>
+        <Link to="/about" className={contactUsesMonaSans ? `${legalLinkClass} font-sans` : legalLinkClass}>
           Contact Us
         </Link>
       </div>
@@ -67,22 +74,28 @@ function LegalBar() {
   );
 }
 
-export function LandingFooter() {
+export type LandingFooterVariant = "default" | "sign-up" | "sign-in";
+
+export function LandingFooter({ variant = "default" }: { variant?: LandingFooterVariant }) {
+  const isSignUp = variant === "sign-up";
+
   return (
     <footer className="bg-white pt-16">
       <div className="mx-auto flex max-w-[1600px] flex-col gap-12 px-6 md:px-[72px]">
         <div className="flex flex-col gap-12 md:flex-row md:gap-20">
           <div className="flex w-full max-w-[420px] flex-col gap-5">
             <BrandLogo />
-            <p className="text-base text-body">
-              People, places, and possibilities. A community marketplace for making things happen.
+            <p className={isSignUp ? "font-sans text-base text-body" : "text-base text-body"}>
+              {isSignUp
+                ? "Create. Gather. Repeat."
+                : "People, places, and possibilities. A community marketplace for making things happen."}
             </p>
           </div>
           <FooterColumn title="Discover" links={discover} />
           <FooterColumn title="Participate" links={participate} />
           <FooterColumn title="Get to know us" links={about} />
         </div>
-        <LegalBar />
+        <LegalBar variant={variant} />
       </div>
     </footer>
   );

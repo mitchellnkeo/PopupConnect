@@ -1,5 +1,5 @@
 import { NavLink, Outlet } from "react-router-dom";
-import { BrandWordmark } from "./brand/BrandWordmark";
+import { BrandLogo } from "./brand/BrandLogo";
 import { BRAND_NAME } from "../config/brand";
 
 const navItems = [
@@ -26,9 +26,7 @@ export function AppShell() {
     <div className="flex min-h-dvh flex-col">
       <header className="border-neutral-200 border-b bg-white">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-4">
-          <NavLink to="/" className="font-semibold text-midnight text-lg tracking-tight">
-            <BrandWordmark />
-          </NavLink>
+          <BrandLogo />
           <nav className="flex flex-wrap gap-1">
             {navItems.map((item) => (
               <NavLink key={item.to} to={item.to} className={navClassName} end={item.to === "/"}>

@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+
+# Vite serves source and public/ in dev, not its production output in dist/.
+npm run build
+test -f dist/index.html
+exec figma make deploy-preview --build-dir dist

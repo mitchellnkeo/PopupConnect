@@ -8,7 +8,6 @@ import { TextField } from "../../components/ui/TextField";
 import { mapAuthError } from "../../lib/authErrors";
 import { getPostAuthPath } from "../../lib/authRouting";
 import { isSupabaseConfigured, supabase } from "../../lib/supabase";
-import { landingImages } from "../../config/landingImages";
 import { fetchProfile } from "../../services/profileService";
 
 export function SignInPage() {
@@ -63,16 +62,16 @@ export function SignInPage() {
   }
 
   return (
-    <AuthChrome layout="full">
-      <div className="grid flex-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
-        <img
-          src={landingImages.communityGathering}
-          alt="People gathering in a neighborhood space"
-          className="hidden min-h-[420px] w-full rounded-[18px] object-cover lg:block"
-        />
-
-        <div className={authCardClass}>
-          <h1 className="font-semibold text-3xl text-midnight tracking-tight">Log in</h1>
+    <AuthChrome layout="sign-in" footerVariant="sign-in" showAudienceToggle={false} compactJoinLink>
+      <div className="grid flex-1 items-center w-full">
+        <div
+          className={`${authCardClass} w-full`}
+          style={{
+            backgroundColor: "rgba(0, 130, 133, 0.1)",
+            boxShadow: "0 0 0 0 transparent, 0 0 0 0 transparent, 0 1px 2px -1px rgba(0, 0, 0, 0.1)",
+          }}
+        >
+          <h1 className="font-sans font-semibold text-[32px] leading-9 text-midnight tracking-tight text-left">Welcome back</h1>
 
           {justReset ? (
             <p className="mt-3 text-midnight text-sm" role="status">
@@ -84,7 +83,7 @@ export function SignInPage() {
             <GoogleAuthButton nextPath={from} disabled={submitting} onError={setError} />
           </div>
 
-          <div className="my-6 flex items-center gap-3 text-neutral-500 text-xs uppercase tracking-wide">
+          <div className="my-6 flex items-center gap-3 text-body text-xs uppercase tracking-wide">
             <span className="h-px flex-1 bg-neutral-200" />
             or continue with email
             <span className="h-px flex-1 bg-neutral-200" />
